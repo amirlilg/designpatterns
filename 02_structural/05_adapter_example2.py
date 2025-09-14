@@ -1,3 +1,9 @@
+# The OLD library our application currently uses (The Target Interface)
+class OldLogger:
+    def log_message(self, severity: str, message: str):
+        print(f"OLD LOGGER [{severity}] - {message}")
+
+
 # The NEW library we want to use (The Adaptee)
 # It has an interface that is incompatible with our existing code.
 class NewLogger:
@@ -6,12 +12,6 @@ class NewLogger:
         level = log_entry.get("level", "INFO")
         message = log_entry.get("message", "")
         print(f"NEW LOGGER ({level}): {message}")
-
-# The OLD library our application currently uses (The Target Interface)
-class OldLogger:
-    def log_message(self, severity: str, message: str):
-        print(f"OLD LOGGER [{severity}] - {message}")
-
 
 
 # The Adapter Class
@@ -39,6 +39,8 @@ def application_code(logger):
     """
     logger.log_message("Info", "Application has started.")
     logger.log_message("Error", "A critical error occurred!")
+
+
 
 # --- Using the old logger (the original way) ---
 print("--- Running with Old Logger ---")
